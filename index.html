@@ -239,8 +239,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div>
 
   <div class="foot">
-    <p><b>Fixed assumptions.</b> Everything is bought in 2027 on the five-year instalment plan with the 10% fee. Drones are bought in 2029, when the factory opens. The squadron flies from Capital Airport and covers columns A to I, rows 7 to 16.</p>
-    <p><b>Rules enforced.</b> Radars stand on regions with contour lines. Tank companies do not protect mountain or river regions. Two systems of the same kind cannot cover one region. Where jets, a battery and a drone overlap, only the strongest counts.</p>
+    <p><b>Fixed assumptions.</b> All but the drones are bought in 2027 on five-year instalments with the 10% fee. Drones follow in 2029, when the factory opens. The squadron flies from Capital Airport and covers columns A to I, rows 7 to 16.</p>
+    <p><b>Rules enforced.</b> Radars stand on regions with contour lines. Tank companies do not protect regions with contour lines or rivers. Two systems of the same kind cannot cover one region. Where jets, a battery and a drone overlap, only the strongest counts.</p>
     <p><b>The random futures.</b> Each year a war starts with that year’s probability. In a war every region is hit or spared independently, with the damage probability the plan leaves it. A region can be hit again in a later war, as the case’s year-by-year arithmetic implies.</p>
     <p><b>Source of the numbers.</b> The 327 regions, their values and threat zones are our reading of the two case maps. The arithmetic matches the Python model in our appendix to the last dollar.</p>
   </div>
@@ -342,7 +342,7 @@ function placementProblem(plan, kind, i) {
   }
   if (kind === 'tank') {
     const cov = covTank(i);
-    if (!cov.length) return 'Tank companies cannot protect mountain or river regions.';
+    if (!cov.length) return 'Tank companies cannot protect regions with contour lines or rivers.';
     const s = new Set(square(CELLS[i][0], CELLS[i][1], 0, 1));
     if (plan.tank.some(o => square(CELLS[o][0], CELLS[o][1], 0, 1).some(j => s.has(j)))) return 'Two tank companies cannot cover the same region.';
   }
@@ -712,7 +712,7 @@ if (typeof module !== 'undefined') module.exports = { YEARS, STAKE, OUR_WEIGHTS,
       fact(money(s.q90None - s.q90Mine, 0), 'less at stake in a bad future: one in ten costs more than ' + money(s.q90None, 0) + ' with no defence, ' + money(s.q90Mine, 0) + ' with the plan.');
     drawDist(s);
     $('distnote').textContent = 'Total cost over 2027–31 in each of 20,000 futures, in $5B steps. The average of each picture is the expected value shown beside the map.';
-    tale('<b>20,000 futures.</b> The average hides how uneven the outcomes are. In most futures little or nothing happens, and in some a great deal does. Those sit at the right-hand end of the chart, and they are what the plan is for.');
+    tale('<b>20,000 futures.</b> The average hides how uneven the outcomes are. In a third of futures nothing happens, and in some a great deal does. Those sit at the right-hand end of the chart, and they are what the plan is for.');
     lastSig = JSON.stringify([plan, weights]);
   }, 30); });
 
