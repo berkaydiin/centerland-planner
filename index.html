@@ -144,7 +144,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <p class="who">Bosphorus Arbitrage, Economics World Cup 2026 finals</p>
     </div>
     <div class="col" style="gap:10px;align-items:flex-start">
-      <p class="lede">This is the model behind our slides, running in your browser. Our plan is loaded. Change it, or change the war risk, and every number updates.</p>
+      <p class="lede">This is the model behind our slides, running in your browser with our plan already loaded. Change the plan or the war risk and every number updates as you go.</p>
       <button class="btn solid" id="b-tour">Take the 60-second tour</button>
     </div>
   </div>
@@ -175,8 +175,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       </div>
       <p class="status" id="story"></p>
       <div class="futures">
-        <h2>What could actually happen</h2>
-        <p class="note" style="color:var(--soft);font-size:14.5px">The numbers above are averages over every possible future. Here the same model rolls the dice: a war starts or it does not, and each region is hit or spared.</p>
+        <h2>Possible futures</h2>
+        <p class="note" style="color:var(--soft);font-size:14.5px">The numbers above are averages over every possible future. Here the same model draws one future at random: each year a war starts or it does not, and in a war each region is hit or spared.</p>
         <div class="row">
           <button class="btn solid" id="b-one">Play one future</button>
           <button class="btn" id="b-many">Run 20,000 futures</button>
@@ -210,17 +210,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       </div>
 
       <div class="sec">
-        <h2>How likely is war?</h2>
+        <h2>War risk</h2>
         <div class="row" id="presets"></div>
         <div class="weights" id="weights"></div>
         <div class="risk" id="risk"></div>
-        <p class="note">The sliders are the weight on each stakeholder’s forecast. The row above is the chance of war in each year that follows from them.</p>
+        <p class="note">Each slider sets the weight on one stakeholder’s forecast. The row above shows the resulting chance of war in each year.</p>
       </div>
 
       <div class="sec">
         <h2>Other decisions</h2>
         <div class="checks">
-          <label><input type="checkbox" id="c-jets"> Fighter squadron at Capital Airport</label>
+          <label><input type="checkbox" id="c-jets"> Fighter jet squadron at Capital Airport</label>
           <label><input type="checkbox" id="c-factory"> Drone factory (drones from 2029)</label>
           <label><input type="checkbox" id="c-pass"> Eastern Mountain Pass</label>
         </div>
@@ -230,7 +230,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
     <div class="sec earn">
         <div class="row" style="justify-content:space-between">
-          <h2>What each purchase earns</h2>
+          <h2>Return on each purchase</h2>
           <label>Bar <select class="btn" id="bar"><option>1.00</option><option>1.25</option><option selected>1.50</option><option>1.75</option><option>2.00</option></select></label>
         </div>
         <div class="scroll"><table class="items" id="items"></table></div>
@@ -239,10 +239,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </div>
 
   <div class="foot">
-    <p><b>What is fixed.</b> Everything is bought in 2027 on the five-year instalment plan with the 10% fee. Drones are bought in 2029, when the factory opens. The squadron flies from Capital Airport and covers columns A to I, rows 7 to 16.</p>
-    <p><b>Rules it enforces.</b> Radars stand on regions with contour lines. Tank companies do not protect mountain or river regions. Two systems of the same kind cannot cover one region. Where jets, a battery and a drone overlap, only the strongest counts.</p>
-    <p><b>How the futures are rolled.</b> Each year a war starts with that year’s probability. In a war every region is hit or spared on its own, with the damage probability the plan leaves it. A region can be hit again in a later war, as the case’s year-by-year arithmetic implies.</p>
-    <p><b>Where the numbers come from.</b> The 327 regions, their values and threat zones are our reading of the two case maps. The arithmetic matches the Python model in our appendix to the last dollar.</p>
+    <p><b>Fixed assumptions.</b> Everything is bought in 2027 on the five-year instalment plan with the 10% fee. Drones are bought in 2029, when the factory opens. The squadron flies from Capital Airport and covers columns A to I, rows 7 to 16.</p>
+    <p><b>Rules enforced.</b> Radars stand on regions with contour lines. Tank companies do not protect mountain or river regions. Two systems of the same kind cannot cover one region. Where jets, a battery and a drone overlap, only the strongest counts.</p>
+    <p><b>The random futures.</b> Each year a war starts with that year’s probability. In a war every region is hit or spared independently, with the damage probability the plan leaves it. A region can be hit again in a later war, as the case’s year-by-year arithmetic implies.</p>
+    <p><b>Source of the numbers.</b> The 327 regions, their values and threat zones are our reading of the two case maps. The arithmetic matches the Python model in our appendix to the last dollar.</p>
   </div>
 </div>
 
@@ -338,7 +338,7 @@ function placementProblem(plan, kind, i) {
   if (kind === 'bat') { if (overlap(covBattery(i), plan.bat, covBattery)) return 'Two batteries cannot cover the same region.'; }
   if (kind === 'radar') {
     if (!CELLS[i][4]) return 'A radar needs a region with contour lines.';
-    if (overlap(covRadar(i), plan.radar, covRadar)) return 'Two radar networks cannot cover the same region.';
+    if (overlap(covRadar(i), plan.radar, covRadar)) return 'Two radars cannot cover the same region.';
   }
   if (kind === 'tank') {
     const cov = covTank(i);
@@ -588,11 +588,11 @@ if (typeof module !== 'undefined') module.exports = { YEARS, STAKE, OUR_WEIGHTS,
     $('bill').innerHTML = res.spend.map(s => { const h = s / 1000 / top * H, v = '<span class="v">$' + (s / 1000).toFixed(2) + 'B</span>'; return '<div class="barwrap">' + (h < 30 ? v : '') + '<div class="bar' + (s > 2500.5 ? ' over' : '') + '" style="height:' + h.toFixed(1) + 'px">' + (h >= 30 ? v : '') + '</div></div>'; }).join('') +
       [[1.5, ''], [2.5, ' cap']].map(([y, c]) => '<div class="line' + c + '" style="bottom:' + (y / top * H).toFixed(1) + 'px"></div>').join('');
     const worst = Math.max(...res.spend), need = res.spend.reduce((a, s) => a + Math.max(0, s - 1500), 0);
-    $('billnote').textContent = 'Solid line: the $1.5B defence budget. Dashed line: $2.5B with all the health money. ' + (worst <= 1500.5 ? 'The existing defence budget covers every year.' : worst <= 2500.5 ? 'Needs ' + money(need, 2) + ' from the health allocation over five years, ' + Math.round(need / 50) + '% of the hospital programme.' : 'Not affordable: one year costs ' + money(worst, 2) + ', more than the $2.5B that exists.');
+    $('billnote').textContent = 'Solid line: the $1.5B defence budget. Dashed line: $2.5B with all the health money. ' + (worst <= 1500.5 ? 'The existing defence budget covers every year.' : worst <= 2500.5 ? 'Needs ' + money(need, 2) + ' from the health allocation over five years, ' + Math.round(need / 50) + '% of the hospital programme.' : 'Not affordable: one year costs ' + money(worst, 2) + ', more than the $2.5B available.');
 
     const tot = Object.keys(STAKE).reduce((a, k) => a + (weights[k] || 0), 0) || 1;
     for (const k of Object.keys(STAKE)) { $('w-' + k).value = weights[k] || 0; $('pc-' + k).textContent = Math.round((weights[k] || 0) / tot * 100) + '%'; }
-    $('risk').innerHTML = pr.map((x, k) => '<div><b>' + (x * 100).toFixed(1) + '%</b><span>' + YEARS[k] + '</span></div>').join('');
+    $('risk').innerHTML = pr.map((x, k) => '<div><b>' + (Math.round(x * 1000 + 1e-6) / 10).toFixed(1) + '%</b><span>' + YEARS[k] + '</span></div>').join('');
     $('c-jets').checked = plan.jets; $('c-factory').checked = plan.factory; $('c-pass').checked = plan.pass;
     plan.dip.forEach((on, k) => $('d-' + YEARS[k]).checked = on);
 
@@ -613,7 +613,7 @@ if (typeof module !== 'undefined') module.exports = { YEARS, STAKE, OUR_WEIGHTS,
       let n = 0;
       const cut = (kind, cov) => { const before = plan[kind].length; plan[kind] = plan[kind].filter(b => !cov(b).includes(i)); n += before - plan[kind].length; };
       cut('bat', covBattery); cut('tank', b => square(CELLS[b][0], CELLS[b][1], 0, 1)); cut('hard', b => [b]); cut('drone', b => [b]); cut('radar', b => [b]);
-      say(n ? 'Removed ' + n + ' item' + (n > 1 ? 's' : '') + ' at ' + cellId(i) + '.' : 'Nothing to remove at ' + cellId(i) + '. Click a radar on its own square to remove it.');
+      say(n ? 'Removed ' + n + ' item' + (n > 1 ? 's' : '') + ' at ' + cellId(i) + '.' : 'Nothing to remove at ' + cellId(i) + '. Click a radar on its own region to remove it.');
       render(); return;
     }
     if (plan[tool].includes(i)) { plan[tool] = plan[tool].filter(j => j !== i); say(KIND[tool] + ' removed at ' + cellId(i) + '.'); render(); return; }
@@ -630,7 +630,7 @@ if (typeof module !== 'undefined') module.exports = { YEARS, STAKE, OUR_WEIGHTS,
   map.addEventListener('pointerleave', () => { hover = -1; drawHover(); if (last && pinned >= 0) $('inspect').innerHTML = describe(pinned, last); });
 
   $('tools').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (!b) return; tool = b.dataset.tool; [...$('tools').children].forEach(n => n.setAttribute('aria-pressed', n === b));
-    say({ inspect: 'Click a region to inspect it.', bat: 'Click the centre of the 3 × 3 block the battery should cover.', tank: 'Click the top-left region of the 2 × 2 block the tank company should hold.', radar: 'Click a region with contour lines. The radar adds 10 points to air systems in the 7 × 7 block around it.', hard: 'Click a region to harden it. Hardening halves its damage.', drone: 'Click a region to station an interceptor drone there from 2029.', erase: 'Click a region to remove what covers it.' }[tool]); drawHover(); });
+    say({ inspect: 'Click a region to inspect it.', bat: 'Click the centre of the 3 × 3 block the battery should cover.', tank: 'Click the top-left region of the 2 × 2 block the tank company should hold.', radar: 'Click a region with contour lines. The radar adds 10 percentage points to air systems in the 7 × 7 block around it.', hard: 'Click a region to harden it. Hardening halves its damage.', drone: 'Click a region to station an interceptor drone there from 2029.', erase: 'Click a region to remove what covers it.' }[tool]); drawHover(); });
   $('presets').addEventListener('click', e => { const b = e.target.closest('[data-preset]'); if (!b) return; weights = { Intelligence: 0, General: 0, Finance: 0, Public: 0, Industry: 0, ...PRESETS[+b.dataset.preset][1] }; render(); });
   $('weights').addEventListener('input', e => { const k = e.target.dataset.w; if (!k) return; weights[k] = +e.target.value; if (Object.values(weights).every(v => !v)) weights[k] = 1; render(); });
   $('c-jets').addEventListener('change', e => { plan.jets = e.target.checked; render(); });
@@ -665,7 +665,7 @@ if (typeof module !== 'undefined') module.exports = { YEARS, STAKE, OUR_WEIGHTS,
     plan = b.plan; if (b.i >= 0) pinned = b.i; story('Added ' + lc(b.label) + ': ' + money(b.cost, 2) + ' avoids ' + money(b.gain, 2) + ', $' + b.ratio.toFixed(2) + ' per dollar.'); render(); });
 
   function setView(on) { reliefOn = on; map.toggleAttribute('hidden', on); relief.toggleAttribute('hidden', !on); $('v-flat').setAttribute('aria-pressed', !on); $('v-relief').setAttribute('aria-pressed', on);
-    if (on) { heights = new Float64Array(N); say('Relief view is for looking. Switch back to the flat map to place systems.'); } render(); }
+    if (on) { heights = new Float64Array(N); say('The relief view is display only. Switch back to the flat map to place systems.'); } render(); }
   $('v-flat').addEventListener('click', () => setView(false)); $('v-relief').addEventListener('click', () => setView(true));
   addEventListener('resize', () => { if (reliefOn && last) paintRelief($('showbase').checked ? last.cellBase : last.cellLoss); });
 
@@ -707,12 +707,12 @@ if (typeof module !== 'undefined') module.exports = { YEARS, STAKE, OUR_WEIGHTS,
   $('b-many').addEventListener('click', () => { if (busy) return; tale('Rolling 20,000 futures…'); setTimeout(() => {
     const pr = p(), s = simulate(plan, pr, 20000, 2026); $('many').hidden = false;
     const fact = (n, l) => '<div><p class="n">' + n + '</p><p class="l">' + l + '</p></div>';
-    $('facts').innerHTML = fact(Math.round(s.peace * 100) + '%', 'of futures have no war at all. The plan then costs ' + money(s.spend) + ' and buys nothing.') +
+    $('facts').innerHTML = fact(Math.round(s.peace * 100) + '%', 'of futures have no war at all. The plan then costs ' + money(s.spend) + ' and saves nothing.') +
       fact(Math.round(s.ahead * 100) + '%', 'of futures end with this plan ahead of doing nothing.') +
       fact(money(s.q90None - s.q90Mine, 0), 'less at stake in a bad future: one in ten costs more than ' + money(s.q90None, 0) + ' with no defence, ' + money(s.q90Mine, 0) + ' with the plan.');
     drawDist(s);
     $('distnote').textContent = 'Total cost over 2027–31 in each of 20,000 futures, in $5B steps. The average of each picture is the expected value shown beside the map.';
-    tale('<b>20,000 futures.</b> The average hides the shape: most of the time little or nothing happens, and sometimes a great deal does. The plan’s job is the right-hand tail.');
+    tale('<b>20,000 futures.</b> The average hides how uneven the outcomes are. In most futures little or nothing happens, and in some a great deal does. Those sit at the right-hand end of the chart, and they are what the plan is for.');
     lastSig = JSON.stringify([plan, weights]);
   }, 30); });
 
@@ -723,14 +723,14 @@ if (typeof module !== 'undefined') module.exports = { YEARS, STAKE, OUR_WEIGHTS,
     () => { plan = ourPlan(); weights = { ...OUR_WEIGHTS }; $('showbase').checked = false; setView(false); story(''); show($('map'));
       const r = evaluate(plan, p()); return '<b>Our plan.</b> ' + money(r.totalSpend) + ' over five years cuts expected war damage from ' + money(r.totalBase) + ' to ' + money(r.totalLoss) + '. Each outline on the map is a system we buy. The darker a region, the more damage is still expected there.'; },
     () => { const b = bestNext(plan, p()); if (b && b.i >= 0) pinned = b.i; render(); show($('map'));
-      return '<b>Why we stop here.</b> We asked the model for the best purchase still on offer. It is ' + lc(b.label) + ', which returns $' + b.ratio.toFixed(2) + ' for each dollar. Our bar is $' + bar.toFixed(2) + ', because the money would come out of the hospital programme. So the plan ends where it does.'; },
+      return '<b>The stopping point.</b> We asked the model for the best purchase still on offer. It is ' + lc(b.label) + ', which returns $' + b.ratio.toFixed(2) + ' for each dollar. Our bar is $' + bar.toFixed(2) + ', because the money would come out of the hospital programme. The best purchase falls short of it, so the plan stops here.'; },
     () => { setView(true); $('showbase').checked = true; render(); show($('relief'));
       tourTimer = setTimeout(() => { if (tourAt === 2) { $('showbase').checked = false; render(); $('t-say').innerHTML = '<b>What the plan buys.</b> The same country with our plan in place. The towers over the Capital, the Steel Works and the Power Station have come down. Tick “show it with no defence” under the map to raise them again.'; } }, reduce ? 0 : 2600);
-      return '<b>What is at stake.</b> Each column is the war damage expected in one region if Centerland buys nothing. Watch what the plan does to them…'; },
+      return '<b>The stakes.</b> Each column is the war damage expected in one region if Centerland buys nothing. Watch what the plan does to them…'; },
     () => { setView(false); $('b-many').click(); tourTimer = setTimeout(() => show($('facts')), 250);
-      return '<b>What could actually happen.</b> Expected values are averages. Here the model has just rolled the dice 20,000 times. In about a third of those futures no war comes and the plan buys nothing. In a bad future it takes about $50B off the bill.'; },
+      return '<b>Possible futures.</b> Expected values are averages. Here the model has just run 20,000 random futures. In about a third of them no war comes and the spending saves nothing. In a bad one the plan takes about $50B off the bill.'; },
     () => { setView(false); show($('tools'));
-      return '<b>Your turn.</b> Pick Battery above the map and click a region, or move a slider under “How likely is war?”. Every number updates, and the line beside the totals tells you how your version compares with ours.'; }
+      return '<b>Over to you.</b> Pick Battery above the map and click a region, or move a slider under “War risk”. Every number updates, and the line beside the totals tells you how your version compares with ours.'; }
   ];
   function tourGo(k) { clearTimeout(tourTimer); if (busy) return; if (k < 0 || k >= TOUR.length) { tourAt = -1; $('tour').hidden = true; $('showbase').checked = false; setView(false); return; }
     tourAt = k; $('tour').hidden = false; $('t-step').textContent = (k + 1) + ' / ' + TOUR.length; $('t-say').innerHTML = TOUR[k]();
