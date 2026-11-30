@@ -105,6 +105,18 @@ def build():
             if typ=='mountain': mtn=True
             if ch=='f': mtn=True
             cells[cid]=dict(id=cid,col=c,row=r+1,type=typ,value=VAL[typ],zone=THREAT[t][0],pdmg=THREAT[t][1],mtn=mtn,name=NAME.get(cid,''),inside=int(VMASK[r][c]))
+    # ---- official values read from the organisers' Centerland Map Simulator (30 Nov 2026)
+    Z={10:'Very Low',15:'Low',25:'Medium',40:'High',80:'Very High'}
+    def put(cid,typ,p,mtn):
+        col=0
+        import re
+        m=re.match(r'([A-Z]+)(\d+)',cid); c=COLS.index(m.group(1)); r=int(m.group(2))
+        cells[cid]=dict(id=cid,col=c,row=r,type=typ,value=VAL[typ],zone=Z[p],pdmg=p/100,mtn=mtn,name=NAME.get(cid,''),inside=0)
+    for cid,typ,p,mtn in (('AA1','mountain',80,True),('S2','mountain',25,True),('AC2','mountain',80,True),('Z11','rural',40,False),('AC12','mountain',25,False),('Q13','rural',25,False),('A14','rural',40,False)):
+        put(cid,typ,p,mtn)
+    for cid in 'R3 X3 R4 X4 S5 W5 AA8 AE8 AC11 E15 F15'.split(): cells[cid].update(type='rural',value=200)
+    for cid in 'AD7 AB9 AC10'.split(): cells[cid].update(type='forest',value=100)
+    for cid in 'H4 M4 G5 O5 F6 O6 F7 H7 J8'.split(): cells[cid]['mtn']=True
     return cells
 if __name__=='__main__':
     cells=build()

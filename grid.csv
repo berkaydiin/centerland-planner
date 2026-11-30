@@ -31,36 +31,36 @@ N3,13,3,rural,200,Low,0.15,False,,9
 O3,14,3,rural,200,Low,0.15,False,,9
 P3,15,3,airport,1200,Low,0.15,False,Northern Airstrip,4
 Q3,16,3,airport,1200,Low,0.15,False,Northern Airstrip,0
-R3,17,3,mountain,50,Low,0.15,True,,2
+R3,17,3,rural,200,Low,0.15,True,,2
 S3,18,3,mountain,50,Medium,0.25,True,,7
 T3,19,3,mountain,50,Medium,0.25,True,,9
 U3,20,3,mountain,50,Medium,0.25,True,,9
 V3,21,3,mountain,50,Medium,0.25,True,,8
 W3,22,3,mountain,50,Medium,0.25,True,,8
-X3,23,3,mountain,50,Medium,0.25,True,,8
+X3,23,3,rural,200,Medium,0.25,True,,8
 Y3,24,3,forest,100,Very High,0.8,True,,9
 Z3,25,3,forest,100,Very High,0.8,True,,9
 AA3,26,3,mountain,50,Very High,0.8,True,,8
 AB3,27,3,mountain,50,Very High,0.8,True,,9
 AC3,28,3,city,1600,Very High,0.8,False,Border Town,8
 AD3,29,3,city,1600,Very High,0.8,False,Border Town,2
-H4,7,4,rural,200,Very Low,0.1,False,,8
+H4,7,4,rural,200,Very Low,0.1,True,,8
 I4,8,4,bridge,2000,High,0.4,False,North Bridge,9
 J4,9,4,forest,100,Very Low,0.1,True,,9
 K4,10,4,rural,200,Very Low,0.1,True,,9
 L4,11,4,rural,200,Very Low,0.1,True,,9
-M4,12,4,rural,200,Low,0.15,False,,9
+M4,12,4,rural,200,Low,0.15,True,,9
 N4,13,4,rural,200,Low,0.15,False,,9
 O4,14,4,rural,200,Low,0.15,False,,8
 P4,15,4,rural,200,Low,0.15,True,,8
 Q4,16,4,rural,200,Low,0.15,True,,7
-R4,17,4,mountain,50,Low,0.15,True,,9
+R4,17,4,rural,200,Low,0.15,True,,9
 S4,18,4,mountain,50,Medium,0.25,True,,9
 T4,19,4,mountain,50,Medium,0.25,True,,9
 U4,20,4,mountain,50,Medium,0.25,True,,8
 V4,21,4,mountain,50,Medium,0.25,True,,8
 W4,22,4,mountain,50,Medium,0.25,True,,8
-X4,23,4,mountain,50,Medium,0.25,True,,9
+X4,23,4,rural,200,Medium,0.25,True,,9
 Y4,24,4,forest,100,Very High,0.8,True,,9
 Z4,25,4,forest,100,Very High,0.8,True,,9
 AA4,26,4,rural,200,Very High,0.8,True,,8
@@ -69,7 +69,7 @@ AC4,28,4,rural,200,Very High,0.8,True,,7
 AD4,29,4,city,1600,Very High,0.8,False,Border Town,8
 AE4,30,4,forest,100,Very High,0.8,False,,6
 AF4,31,4,rural,200,Very High,0.8,False,,0
-G5,6,5,rural,200,Very Low,0.1,False,,0
+G5,6,5,rural,200,Very Low,0.1,True,,0
 H5,7,5,river,0,Very Low,0.1,False,,9
 I5,8,5,river,0,Very Low,0.1,False,,8
 J5,9,5,rural,200,Very Low,0.1,True,,8
@@ -77,15 +77,15 @@ K5,10,5,rural,200,Very Low,0.1,True,,9
 L5,11,5,rural,200,Very Low,0.1,True,,9
 M5,12,5,city,1600,Low,0.15,False,University,9
 N5,13,5,city,1600,Low,0.15,False,University,5
-O5,14,5,rural,200,Low,0.15,False,,9
+O5,14,5,rural,200,Low,0.15,True,,9
 P5,15,5,forest,100,Low,0.15,True,,9
 Q5,16,5,forest,100,Low,0.15,True,,9
 R5,17,5,mountain,50,Low,0.15,True,,9
-S5,18,5,mountain,50,Medium,0.25,True,,9
+S5,18,5,rural,200,Medium,0.25,True,,9
 T5,19,5,reservoir,1600,Medium,0.25,False,Reservoir,9
 U5,20,5,reservoir,1600,Medium,0.25,False,Reservoir,5
 V5,21,5,reservoir,1600,Medium,0.25,False,Reservoir,9
-W5,22,5,mountain,50,Medium,0.25,True,,8
+W5,22,5,rural,200,Medium,0.25,True,,8
 X5,23,5,rural,200,Medium,0.25,True,,9
 Y5,24,5,industrial,2400,Very High,0.8,False,Steel Works,9
 Z5,25,5,industrial,2400,Very High,0.8,False,Steel Works,5
@@ -95,7 +95,7 @@ AC5,28,5,forest,100,Very High,0.8,False,,9
 AD5,29,5,forest,100,Very High,0.8,False,,9
 AE5,30,5,forest,100,Very High,0.8,False,,9
 AF5,31,5,rural,200,Very High,0.8,False,,7
-F6,5,6,forest,100,High,0.4,False,,1
+F6,5,6,forest,100,High,0.4,True,,1
 G6,6,6,river,0,Very Low,0.1,False,,9
 H6,7,6,river,0,Very Low,0.1,False,,9
 I6,8,6,rural,200,Very Low,0.1,False,,9
@@ -104,7 +104,7 @@ K6,10,6,rural,200,Very Low,0.1,True,,9
 L6,11,6,rural,200,Very Low,0.1,True,,9
 M6,12,6,rural,200,Low,0.15,True,,9
 N6,13,6,city,1600,Low,0.15,False,University,8
-O6,14,6,rural,200,Low,0.15,False,,9
+O6,14,6,rural,200,Low,0.15,True,,9
 P6,15,6,rural,200,Low,0.15,True,,9
 Q6,16,6,forest,100,Low,0.15,True,,9
 R6,17,6,rural,200,Low,0.15,True,,9
@@ -126,9 +126,9 @@ B7,1,7,rural,200,High,0.4,False,,1
 C7,2,7,rural,200,High,0.4,False,,1
 D7,3,7,forest,100,High,0.4,False,,0
 E7,4,7,rural,200,High,0.4,False,,4
-F7,5,7,rural,200,High,0.4,False,,9
+F7,5,7,rural,200,High,0.4,True,,9
 G7,6,7,river,0,High,0.4,False,,9
-H7,7,7,rural,200,Very Low,0.1,False,,9
+H7,7,7,rural,200,Very Low,0.1,True,,9
 I7,8,7,rural,200,Very Low,0.1,False,,9
 J7,9,7,rural,200,Very Low,0.1,True,,8
 K7,10,7,forest,100,Very Low,0.1,True,,9
@@ -150,7 +150,7 @@ Z7,25,7,rural,200,Very High,0.8,True,,9
 AA7,26,7,rural,200,Very High,0.8,True,,8
 AB7,27,7,mountain,50,Very High,0.8,True,,8
 AC7,28,7,mountain,50,Very High,0.8,True,,8
-AD7,29,7,mountain,50,Very High,0.8,True,,8
+AD7,29,7,forest,100,Very High,0.8,True,,8
 AE7,30,7,forest,100,Very High,0.8,True,,5
 A8,0,8,rural,200,High,0.4,False,,0
 B8,1,8,forest,100,High,0.4,False,,9
@@ -161,7 +161,7 @@ F8,5,8,rural,200,High,0.4,False,,9
 G8,6,8,bridge,2000,High,0.4,False,Central Bridge,9
 H8,7,8,rural,200,Very Low,0.1,False,,9
 I8,8,8,rural,200,Very Low,0.1,False,,9
-J8,9,8,rural,200,Very Low,0.1,False,,9
+J8,9,8,rural,200,Very Low,0.1,True,,9
 K8,10,8,rural,200,Very Low,0.1,True,,9
 L8,11,8,forest,100,Very Low,0.1,True,,9
 M8,12,8,rural,200,Low,0.15,True,,9
@@ -178,11 +178,11 @@ W8,22,8,rural,200,High,0.4,False,,9
 X8,23,8,city,1600,High,0.4,False,East City,9
 Y8,24,8,city,1600,High,0.4,False,East City,9
 Z8,25,8,rural,200,High,0.4,True,,9
-AA8,26,8,mountain,50,High,0.4,True,,9
+AA8,26,8,rural,200,High,0.4,True,,9
 AB8,27,8,mountain,50,Medium,0.25,True,,8
 AC8,28,8,mountain,50,Medium,0.25,True,,9
 AD8,29,8,mountain,50,Medium,0.25,True,,7
-AE8,30,8,mountain,50,Medium,0.25,True,,1
+AE8,30,8,rural,200,Medium,0.25,True,,1
 A9,0,9,rural,200,High,0.4,False,,4
 B9,1,9,rural,200,High,0.4,False,,9
 C9,2,9,rural,200,High,0.4,False,,9
@@ -210,7 +210,7 @@ X9,23,9,city,1600,High,0.4,False,East City,9
 Y9,24,9,city,1600,High,0.4,False,East City,5
 Z9,25,9,city,1600,High,0.4,False,East City,9
 AA9,26,9,rural,200,High,0.4,True,,9
-AB9,27,9,mountain,50,Medium,0.25,True,,8
+AB9,27,9,forest,100,Medium,0.25,True,,8
 AC9,28,9,mountain,50,Medium,0.25,True,,9
 AD9,29,9,mountain,50,Medium,0.25,True,,7
 A10,0,10,forest,100,High,0.4,False,,8
@@ -239,7 +239,7 @@ Y10,24,10,city,1600,High,0.4,False,East City,3
 Z10,25,10,rural,200,High,0.4,False,,8
 AA10,26,10,rural,200,High,0.4,True,,9
 AB10,27,10,forest,100,Medium,0.25,True,,8
-AC10,28,10,mountain,50,Medium,0.25,True,,8
+AC10,28,10,forest,100,Medium,0.25,True,,8
 AD10,29,10,mountain,50,Medium,0.25,True,,5
 A11,0,11,rural,200,High,0.4,False,,8
 B11,1,11,rural,200,High,0.4,False,,9
@@ -263,7 +263,7 @@ S11,18,11,forest,100,Medium,0.25,False,,9
 T11,19,11,forest,100,Medium,0.25,False,,2
 AA11,26,11,forest,100,High,0.4,True,,3
 AB11,27,11,forest,100,Medium,0.25,True,,7
-AC11,28,11,mountain,50,Medium,0.25,True,,7
+AC11,28,11,rural,200,Medium,0.25,True,,7
 AD11,29,11,mountain,50,Medium,0.25,True,,0
 A12,0,12,rural,200,High,0.4,False,,6
 B12,1,12,rural,200,High,0.4,False,,9
@@ -312,8 +312,8 @@ K14,10,14,forest,100,Medium,0.25,False,,6
 L14,11,14,rural,200,Medium,0.25,False,,0
 C15,2,15,rural,200,High,0.4,True,,2
 D15,3,15,capital,3200,High,0.4,False,Capital,9
-E15,4,15,mountain,50,High,0.4,True,,9
-F15,5,15,mountain,50,High,0.4,True,,8
+E15,4,15,rural,200,High,0.4,True,,9
+F15,5,15,rural,200,High,0.4,True,,8
 G15,6,15,river,0,High,0.4,False,,9
 H15,7,15,river,0,Low,0.15,False,,9
 I15,8,15,rural,200,Low,0.15,False,,9
@@ -326,3 +326,10 @@ G16,6,16,rural,200,Low,0.15,True,,7
 H16,7,16,river,0,Low,0.15,False,,5
 I16,8,16,river,0,Low,0.15,False,,2
 J16,9,16,rural,200,Low,0.15,False,,0
+AA1,26,1,mountain,50,Very High,0.8,True,,0
+S2,18,2,mountain,50,Medium,0.25,True,,0
+AC2,28,2,mountain,50,Very High,0.8,True,,0
+Z11,25,11,rural,200,High,0.4,False,,0
+AC12,28,12,mountain,50,Medium,0.25,False,,0
+Q13,16,13,rural,200,Medium,0.25,False,,0
+A14,0,14,rural,200,High,0.4,False,,0
